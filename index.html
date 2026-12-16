@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132a3a">
+  <meta name="description" content="CampusQuest is a game-inspired school hub for classwork, homework, teacher help and school life.">
+  <title>CampusQuest | School, with a little more life</title>
+
+  <!-- The next two files will hold all styling and interactions. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell" id="app">
+    <!-- Main application header -->
+    <header class="topbar">
+      <a class="brand" href="#campus" aria-label="CampusQuest home">
+        <span class="brand-mark" aria-hidden="true">CQ</span>
+        <span class="brand-copy">
+          <strong>CampusQuest</strong>
+          <small>Make every school day count</small>
+        </span>
+      </a>
+
+      <div class="school-switcher" aria-label="Current school">
+        <span class="school-icon" aria-hidden="true">🏫</span>
+        <span>
+          <strong id="school-name">Northstar Public School</strong>
+          <small>Campus server · Academic year 2026–27</small>
+        </span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-button notification-button" id="notifications-button" type="button" aria-label="Notifications">
+          <span aria-hidden="true">🔔</span>
+          <span class="notification-dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="wallet-chip" aria-label="Your balance: 240 Campus Coins">
+          <span aria-hidden="true">🪙</span>
+          <span id="coin-balance">240</span>
+          <small>COINS</small>
+        </div>
+
+        <button class="profile-button" id="profile-button" type="button" aria-label="Open profile menu">
+          <span class="profile-avatar" aria-hidden="true">🧑🏻‍🎓</span>
+          <span class="profile-copy">
+            <strong id="profile-name">Alex Morgan</strong>
+            <small id="profile-role">Student · Grade 8B</small>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Primary navigation -->
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-section-label">YOUR CAMPUS</div>
+        <nav class="primary-nav">
+          <button class="nav-item is-active" type="button" data-view="campus" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">🗺️</span>
+            <span>Explore campus</span>
+          </button>
+          <button class="nav-item" type="button" data-view="desk">
+            <span class="nav-icon" aria-hidden="true">🪑</span>
+            <span>My desk</span>
+            <span class="nav-count">2</span>
+          </button>
+          <button class="nav-item" type="button" data-view="assignments">
+            <span class="nav-icon" aria-hidden="true">📚</span>
+            <span>Assignments</span>
+            <span class="nav-count nav-count-alert">3</span>
+          </button>
+          <button class="nav-item" type="button" data-view="messages">
+            <span class="nav-icon" aria-hidden="true">💬</span>
+            <span>Messages</span>
+          </button>
+
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-section-label">SCHOOL LIFE</div>
+
+          <button class="nav-item" type="button" data-view="rewards">
+            <span class="nav-icon" aria-hidden="true">🏆</span>
+            <span>Rewards & shop</span>
+          </button>
+          <button class="nav-item" type="button" data-view="social">
+            <span class="nav-icon" aria-hidden="true">🎮</span>
+            <span>Social hour</span>
+            <span class="nav-status">OFF</span>
+          </button>
+          <button class="nav-item" type="button" data-view="notices">
+            <span class="nav-icon" aria-hidden="true">📢</span>
+            <span>Notice board</span>
+          </button>
+        </nav>
+
+        <section class="sidebar-help-card" aria-labelledby="help-card-title">
+          <span class="help-card-icon" aria-hidden="true">🧭</span>
+          <h2 id="help-card-title">New around campus?</h2>
+          <p>Take a quick tour and learn how your virtual school works.</p>
+          <button class="text-button" id="campus-tour-button" type="button">Start campus tour <span aria-hidden="true">→</span></button>
+        </section>
+
+        <footer class="sidebar-footer">
+          <span class="connection-indicator" aria-hidden="true"></span>
+          <span>School network connected</span>
+        </footer>
+      </aside>
+
+      <!-- Main workspace; JavaScript will switch the active view. -->
+      <main class="main-content" id="main-content">
+        <section class="view-panel is-visible" id="view-campus" data-panel="campus" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> MONDAY · CAMPUS IS OPEN</div>
+              <h1 id="page-title">Your campus, your world.</h1>
+              <p class="page-subtitle">Move around, find your classroom, or ask a teacher for help.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="secondary-button" id="map-help-button" type="button"><span aria-hidden="true">⌘</span> How to move</button>
+              <button class="primary-button" id="my-location-button" type="button"><span aria-hidden="true">◎</span> Find my desk</button>
+            </div>
+          </div>
+
+          <div class="campus-layout">
+            <!-- Game world. Buildings and characters are semantic placeholders for CSS/JS. -->
+            <section class="game-frame" aria-label="Interactive top-down school campus">
+              <div class="game-toolbar">
+                <div class="map-title">
+                  <span class="map-title-icon" aria-hidden="true">🌳</span>
+                  <span><strong>Northstar Campus</strong><small>Free roam · Student zone</small></span>
+                </div>
+                <div class="map-controls" aria-label="Map controls">
+                  <button class="map-control-button" id="zoom-out-button" type="button" aria-label="Zoom out">−</button>
+                  <span class="zoom-level" id="zoom-level">100%</span>
+                  <button class="map-control-button" id="zoom-in-button" type="button" aria-label="Zoom in">+</button>
+                  <button class="map-control-button map-fullscreen-button" id="fullscreen-button" type="button" aria-label="Toggle map focus">⛶</button>
+                </div>
+              </div>
+
+              <div class="game-world" id="game-world" tabindex="0" role="application" aria-label="Campus map. Use the arrow keys or W A S D to move your character.">
+                <div class="world-grid" aria-hidden="true"></div>
+                <div class="world-path path-horizontal" aria-hidden="true"></div>
+                <div class="world-path path-vertical" aria-hidden="true"></div>
+                <div class="world-path path-diagonal" aria-hidden="true"></div>
+
+                <div class="map-decor decor-tree tree-one" aria-hidden="true">🌳</div>
+                <div class="map-decor decor-tree tree-two" aria-hidden="true">🌲</div>
+                <div class="map-decor decor-tree tree-three" aria-hidden="true">🌳</div>
+                <div class="map-decor decor-tree tree-four" aria-hidden="true">🌲</div>
+                <div class="map-decor decor-bench bench-one" aria-hidden="true">🪑</div>
+                <div class="map-decor decor-bench bench-two" aria-hidden="true">🪑</div>
+                <div class="map-decor decor-fountain" aria-hidden="true">⛲</div>
+
+                <button class="map-building building-main" type="button" data-location="main-building" aria-label="Main building. Open location details">
+                  <span class="building-roof" aria-hidden="true">🏫</span>
+                  <strong>Main Building</strong>
+                  <small>Rooms 101–210</small>
+                </button>
+                <button class="map-building building-library" type="button" data-location="library" aria-label="Library. Open location details">
+                  <span class="building-roof" aria-hidden="true">📖</span>
+                  <strong>Library</strong>
+                  <small>Quiet zone</small>
+                </button>
+                <button class="map-building building-labs" type="button" data-location="science-labs" aria-label="Science labs. Open location details">
+                  <span class="building-roof" aria-hidden="true">🧪</span>
+                  <strong>Science Labs</strong>
+                  <small>Block C</small>
+                </button>
+                <button class="map-building building-cafeteria" type="button" data-location="cafeteria" aria-label="Cafeteria. Open location details">
+                  <span class="building-roof" aria-hidden="true">🍎</span>
+                  <strong>Cafeteria</strong>
+                  <small>Break area</small>
+                </button>
+                <button class="map-building building-gym" type="button" data-location="sports-hall" aria-label="Sports hall. Open location details">
+                  <span class="building-roof" aria-hidden="true">🏀</span>
+                  <strong>Sports Hall</strong>
+                  <small>Activity zone</small>
+                </button>
+
+                <div class="map-location-label label-courtyard" aria-hidden="true">CENTRAL COURTYARD</div>
+                <div class="map-location-label label-garden" aria-hidden="true">SCIENCE GARDEN</div>
+
+                <button class="game-character teacher-character" id="teacher-ms-lee" type="button" data-character="teacher" aria-label="Ms. Lee, Mathematics teacher. Select to request help">
+                  <span class="character-sprite" aria-hidden="true">👩🏻‍🏫</span>
+                  <span class="character-name">Ms. Lee</span>
+                  <span class="character-status"><span aria-hidden="true">●</span> Available</span>
+                </button>
+
+                <button class="game-character student-character" id="player-character" type="button" data-character="player" aria-label="Your character, Alex. Use the keyboard to move">
+                  <span class="character-sprite" aria-hidden="true">🧑🏻‍🎓</span>
+                  <span class="character-name">Alex (You)</span>
+                  <span class="character-hint">YOU</span>
+                </button>
+
+                <div class="map-objective-pin" aria-label="Your assigned classroom: Room 204">
+                  <span aria-hidden="true">📍</span>
+                  <span>Room 204</span>
+                </div>
+
+                <div class="movement-hint" id="movement-hint">
+                  <span class="keyboard-key">W</span>
+                  <span class="keyboard-row"><span class="keyboard-key">A</span><span class="keyboard-key">S</span><span class="keyboard-key">D</span></span>
+                  <span class="movement-hint-label">MOVE</span>
+                </div>
+              </div>
+
+              <div class="game-footer">
+                <div class="map-legend">
+                  <span><i class="legend-dot legend-you"></i> You</span>
+                  <span><i class="legend-dot legend-teacher"></i> Teacher</span>
+                  <span><i class="legend-dot legend-location"></i> Your destination</span>
+                </div>
+                <div class="world-coordinates" id="world-coordinates">Position: Courtyard</div>
+              </div>
+            </section>
+
+            <!-- Context panel changes as the student navigates. -->
+            <aside class="right-rail" aria-label="Campus information">
+              <section class="info-card next-class-card" aria-labelledby="next-class-title">
+                <div class="card-heading-row">
+                  <span class="card-kicker">UP NEXT</span>
+                  <span class="status-pill status-upcoming">IN 12 MIN</span>
+                </div>
+                <div class="next-class-subject-icon" aria-hidden="true">📐</div>
+                <h2 id="next-class-title">Mathematics</h2>
+                <p class="teacher-line">Ms. Lee · Room 204</p>
+                <div class="class-progress-track" aria-label="Class starts in 12 minutes"><span></span></div>
+                <div class="class-time-row"><span>10:30 AM</span><strong>10:42 AM</strong></div>
+                <button class="card-action-button" id="navigate-class-button" type="button">Navigate to class <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="info-card teacher-nearby-card" aria-labelledby="teacher-nearby-title">
+                <div class="card-heading-row">
+                  <span class="card-kicker">NEARBY TEACHER</span>
+                  <span class="availability-label"><i></i> Online</span>
+                </div>
+                <div class="teacher-profile-row">
+                  <span class="teacher-avatar" aria-hidden="true">👩🏻‍🏫</span>
+                  <span><strong id="teacher-nearby-title">Ms. Lee</strong><small>Mathematics · Block A</small></span>
+                </div>
+                <p class="teacher-note">Need help with a question? Move closer and send a help request.</p>
+                <button class="outline-button" id="request-teacher-help-button" type="button">Request a conversation</button>
+              </section>
+
+              <section class="info-card announcement-card" aria-labelledby="announcement-title">
+                <div class="card-heading-row">
+                  <span class="card-kicker">CAMPUS NOTICE</span>
+                  <span class="notice-date">Today</span>
+                </div>
+                <div class="announcement-icon" aria-hidden="true">📣</div>
+                <h2 id="announcement-title">Science fair registrations are open!</h2>
+                <p>Submit your team name to the activity coordinator by Friday.</p>
+                <button class="text-button" id="read-notice-button" type="button">Read notice <span aria-hidden="true">→</span></button>
+              </section>
+            </aside>
+          </div>
+
+          <section class="quick-actions-section" aria-labelledby="quick-actions-title">
+            <div class="section-heading-row">
+              <div>
+                <h2 id="quick-actions-title">Your school day</h2>
+                <p>Everything you need, one quick stop away.</p>
+              </div>
+              <button class="text-button" type="button" data-view-link="assignments">View all work <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="quick-action-grid">
+              <button class="quick-action-card" type="button" data-view-link="assignments">
+                <span class="quick-action-icon icon-homework" aria-hidden="true">📝</span>
+                <span class="quick-action-copy"><strong>Homework</strong><small>2 tasks due this week</small></span>
+                <span class="quick-action-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="quick-action-card" type="button" data-view-link="desk">
+                <span class="quick-action-icon icon-classwork" aria-hidden="true">📒</span>
+                <span class="quick-action-copy"><strong>Missed classwork</strong><small>1 item shared by a teacher</small></span>
+                <span class="quick-action-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="quick-action-card" type="button" data-view-link="rewards">
+                <span class="quick-action-icon icon-rewards" aria-hidden="true">🪙</span>
+                <span class="quick-action-copy"><strong>My rewards</strong><small>240 coins to spend</small></span>
+                <span class="quick-action-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- My desk: classwork access is shown only when attendance rules permit it. -->
+        <section class="view-panel" id="view-desk" data-panel="desk" aria-labelledby="desk-title" hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow">YOUR LEARNING SPACE</div>
+              <h1 id="desk-title">My desk</h1>
+              <p class="page-subtitle">A personal space for classwork shared with you by your teachers.</p>
+            </div>
+          </div>
+          <div class="desk-status-card" id="attendance-access-status" data-attendance="absent">
+            <span class="status-illustration" aria-hidden="true">🪑</span>
+            <div>
+              <strong>Classwork access is enabled</strong>
+              <p>Your teacher marked you absent for the Mathematics lesson on Monday. Shared classwork is available here.</p>
+            </div>
+            <span class="status-pill status-available">AVAILABLE</span>
+          </div>
+          <div class="content-section-heading"><h2>Shared with you</h2><span class="muted-label">1 item</span></div>
+          <article class="assignment-card classwork-item" data-access="absence-only">
+            <div class="assignment-icon classwork-icon" aria-hidden="true">📐</div>
+            <div class="assignment-main">
+              <div class="assignment-meta"><span class="subject-tag mathematics-tag">MATHEMATICS</span><span class="assignment-type">Missed classwork</span></div>
+              <h3>Linear equations · Practice sheet</h3>
+              <p>Complete questions 1–8 from today's lesson. Ms. Lee added a short explanation for you.</p>
+              <div class="assignment-footer"><span>Shared by Ms. Lee</span><span>Monday · 10:45 AM</span></div>
+            </div>
+            <button class="primary-button" type="button" data-action="open-classwork">Open work <span aria-hidden="true">→</span></button>
+          </article>
+          <div class="access-note" id="classwork-access-note">
+            <span aria-hidden="true">🔒</span>
+            <p>Classwork is released to students marked absent for the relevant lesson. Attendance status is managed by the school.</p>
+          </div>
+        </section>
+
+        <!-- Assignments -->
+        <section class="view-panel" id="view-assignments" data-panel="assignments" aria-labelledby="assignments-title" hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow">STAY ON TRACK</div>
+              <h1 id="assignments-title">Assignments</h1>
+              <p class="page-subtitle">Your homework, deadlines and teacher feedback.</p>
+            </div>
+            <div class="heading-actions"><button class="secondary-button" type="button" data-action="filter-assignments">All subjects⌄</button></div>
+          </div>
+          <div class="summary-stat-grid">
+            <div class="summary-stat"><span class="stat-icon" aria-hidden="true">📌</span><span><strong>3</strong><small>Active tasks</small></span></div>
+            <div class="summary-stat"><span class="stat-icon" aria-hidden="true">⏳</span><span><strong>1</strong><small>Due tomorrow</small></span></div>
+            <div class="summary-stat"><span class="stat-icon" aria-hidden="true">✅</span><span><strong>8</strong><small>Completed this month</small></span></div>
+          </div>
+          <div class="content-section-heading"><h2>To do</h2><span class="muted-label">Sorted by due date</span></div>
+          <div class="assignment-list">
+            <article class="assignment-card">
+              <div class="assignment-icon mathematics-icon" aria-hidden="true">📐</div>
+              <div class="assignment-main"><div class="assignment-meta"><span class="subject-tag mathematics-tag">MATHEMATICS</span><span class="due-label due-soon">DUE TOMORROW</span></div><h3>Algebra practice set</h3><p>Complete exercises 4.1 and 4.2 in your workbook.</p><div class="assignment-footer"><span>Ms. Lee</span><span>12 questions · 20 points</span></div></div>
+              <button class="primary-button" type="button" data-action="open-homework">View task <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="assignment-card">
+              <div class="assignment-icon science-icon" aria-hidden="true">🧪</div>
+              <div class="assignment-main"><div class="assignment-meta"><span class="subject-tag science-tag">SCIENCE</span><span class="due-label">DUE FRIDAY</span></div><h3>States of matter · Short answers</h3><p>Answer the five questions attached to the lesson.</p><div class="assignment-footer"><span>Mr. Das</span><span>5 questions · 15 points</span></div></div>
+              <button class="secondary-button" type="button" data-action="open-homework">View task <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="assignment-card">
+              <div class="assignment-icon english-icon" aria-hidden="true">📖</div>
+              <div class="assignment-main"><div class="assignment-meta"><span class="subject-tag english-tag">ENGLISH</span><span class="due-label">DUE MONDAY</span></div><h3>Reading reflection</h3><p>Write a short reflection on the story discussed in class.</p><div class="assignment-footer"><span>Ms. Roy</span><span>1 response · 10 points</span></div></div>
+              <button class="secondary-button" type="button" data-action="open-homework">View task <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Messaging -->
+        <section class="view-panel" id="view-messages" data-panel="messages" aria-labelledby="messages-title" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">SCHOOL COMMUNICATION</div><h1 id="messages-title">Messages</h1><p class="page-subtitle">Ask for academic help through school-approved conversations.</p></div></div>
+          <div class="message-safety-note"><span aria-hidden="true">🛡️</span><p>Conversations are school-managed. Teacher requests, availability and communication permissions follow school policy.</p></div>
+          <div class="conversation-list">
+            <button class="conversation-item" type="button" data-conversation="ms-lee"><span class="conversation-avatar">👩🏻‍🏫</span><span class="conversation-copy"><strong>Ms. Lee</strong><small>Mathematics · Teacher</small><span>Office hours are open for questions.</span></span><span class="conversation-time">10:18 AM</span></button>
+            <div class="empty-conversation-hint"><span aria-hidden="true">💡</span><p>To start a teacher conversation, select a teacher on the campus map and send a request. They can accept when available.</p></div>
+          </div>
+        </section>
+
+        <!-- Rewards -->
+        <section class="view-panel" id="view-rewards" data-panel="rewards" aria-labelledby="rewards-title" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">EFFORT DESERVES RECOGNITION</div><h1 id="rewards-title">Rewards & shop</h1><p class="page-subtitle">Earn coins for verified learning goals and customise your character.</p></div></div>
+          <section class="coin-summary-card"><div><span class="card-kicker">YOUR CAMPUS COIN BALANCE</span><div class="large-coin-balance"><span aria-hidden="true">🪙</span><strong id="shop-coin-balance">240</strong></div><p>Coins are earned through school-approved objectives. They cannot be purchased.</p></div><div class="coin-art" aria-hidden="true">🏅</div></section>
+          <div class="content-section-heading"><h2>Available rewards</h2><span class="muted-label">Cosmetic items only</span></div>
+          <div class="shop-grid">
+            <article class="shop-item"><div class="shop-item-art skateboard-art" aria-hidden="true">🛹</div><div class="shop-item-info"><strong>Campus Cruiser</strong><small>Skateboard · Common</small><div><span>🪙 120</span><button type="button" class="small-buy-button" data-item="Campus Cruiser" data-cost="120">Unlock</button></div></div></article>
+            <article class="shop-item"><div class="shop-item-art headphones-art" aria-hidden="true">🎧</div><div class="shop-item-info"><strong>Studio Headphones</strong><small>Accessory · Common</small><div><span>🪙 180</span><button type="button" class="small-buy-button" data-item="Studio Headphones" data-cost="180">Unlock</button></div></div></article>
+            <article class="shop-item"><div class="shop-item-art cap-art" aria-hidden="true">🧢</div><div class="shop-item-info"><strong>Northstar Cap</strong><small>Accessory · Rare</small><div><span>🪙 300</span><button type="button" class="small-buy-button" data-item="Northstar Cap" data-cost="300">Unlock</button></div></div></article>
+          </div>
+          <div class="content-section-heading"><h2>Learning objectives</h2><span class="muted-label">Teacher verified</span></div>
+          <article class="objective-card"><span class="objective-icon" aria-hidden="true">➗</span><div><strong>Maths practice streak</strong><p>Complete 100 practice problems. Your teacher will verify your progress.</p><div class="objective-progress"><span style="width: 65%"></span></div><small>65 of 100 completed · Awaiting next teacher check-in</small></div><span class="objective-reward">+100 🪙</span></article>
+        </section>
+
+        <!-- Social hour is school-controlled and disabled in this demo state. -->
+        <section class="view-panel" id="view-social" data-panel="social" aria-labelledby="social-title" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">SCHOOL-CONTROLLED COMMUNITY TIME</div><h1 id="social-title">Social hour</h1><p class="page-subtitle">A supervised space to connect with classmates when your school enables it.</p></div></div>
+          <div class="social-locked-card"><span class="social-lock-icon" aria-hidden="true">🔒</span><h2>Social hour is currently turned off</h2><p>Your school has not enabled student social time right now. Check the notice board for updates from your school administrator.</p><span class="status-pill status-muted">DISABLED BY SCHOOL</span></div>
+          <div class="social-guidelines"><h2>When enabled, social hour can include</h2><div class="guideline-grid"><div><span>💬</span><strong>Classmate chat</strong><small>School-approved contacts only</small></div><div><span>🧩</span><strong>Mini activities</strong><small>Simple, moderated games</small></div><div><span>🤝</span><strong>Study groups</strong><small>Collaborate on learning</small></div></div></div>
+        </section>
+
+        <!-- Notice board -->
+        <section class="view-panel" id="view-notices" data-panel="notices" aria-labelledby="notices-title" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">FROM YOUR SCHOOL</div><h1 id="notices-title">Notice board</h1><p class="page-subtitle">Announcements shared by teachers and school administrators.</p></div></div>
+          <article class="notice-item"><div class="notice-item-icon" aria-hidden="true">🔬</div><div><div class="assignment-meta"><span class="subject-tag science-tag">ACTIVITY</span><span class="notice-date">Today · 9:00 AM</span></div><h2>Science fair registrations are open!</h2><p>Students interested in participating should submit a team name to the activity coordinator by Friday.</p><small>Posted by School Activities Office</small></div></article>
+          <article class="notice-item"><div class="notice-item-icon" aria-hidden="true">📅</div><div><div class="assignment-meta"><span class="subject-tag english-tag">ACADEMIC</span><span class="notice-date">Yesterday</span></div><h2>Library schedule update</h2><p>The library will remain open for quiet study until 4:00 PM this week.</p><small>Posted by School Administration</small></div></article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Request-to-talk dialog. The teacher must accept before a conversation begins. -->
+    <dialog class="app-dialog" id="teacher-request-dialog" aria-labelledby="teacher-dialog-title">
+      <form method="dialog" class="dialog-form">
+        <button class="dialog-close-button" type="submit" value="close" aria-label="Close dialog">×</button>
+        <span class="dialog-avatar" aria-hidden="true">👩🏻‍🏫</span>
+        <div class="eyebrow">TEACHER HELP REQUEST</div>
+        <h2 id="teacher-dialog-title">Contact Ms. Lee?</h2>
+        <p>Send a request to speak with your Mathematics teacher. A conversation starts only after the teacher accepts.</p>
+        <label class="field-label" for="teacher-request-reason">What do you need help with?</label>
+        <select id="teacher-request-reason" name="reason">
+          <option value="homework">A homework question</option>
+          <option value="classwork">Missed classwork</option>
+          <option value="concept">A concept from the lesson</option>
+          <option value="other">Something else</option>
+        </select>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="submit" value="cancel">Not now</button>
+          <button class="primary-button" id="send-teacher-request-button" type="button">Send request</button>
+        </div>
+        <p class="dialog-feedback" id="teacher-request-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <!-- Generic dialog for map locations, tasks and notices. -->
+    <dialog class="app-dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
+      <form method="dialog" class="dialog-form">
+        <button class="dialog-close-button" type="submit" value="close" aria-label="Close dialog">×</button>
+        <div class="eyebrow" id="detail-dialog-eyebrow">CAMPUSQUEST</div>
+        <h2 id="detail-dialog-title">Details</h2>
+        <div id="detail-dialog-content"><p>More information will appear here.</p></div>
+        <div class="dialog-actions"><button class="primary-button" type="submit" value="close">Got it</button></div>
+      </form>
+    </dialog>
+
+    <!-- Toast messages will be announced accessibly by JavaScript. -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</body>
+</html>
